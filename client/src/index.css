@@ -8,47 +8,47 @@
 /* ── CSS Custom Properties ─────────────────────────────── */
 :root {
   /* Colors */
-  --bg-base:        #0a0a14;
-  --bg-card:        rgba(18, 18, 30, 0.8);
-  --bg-card-hover:  rgba(24, 24, 40, 0.9);
-  --bg-input:       rgba(255,255,255,0.05);
-  --bg-sidebar:     rgba(10, 10, 20, 0.95);
+  --bg-base:        #0b1326;
+  --bg-card:        rgba(23, 31, 51, 0.7);
+  --bg-card-hover:  rgba(34, 42, 73, 0.85);
+  --bg-input:       rgba(255, 255, 255, 0.04);
+  --bg-sidebar:     rgba(11, 19, 38, 0.95);
 
-  --border:         rgba(255,255,255,0.08);
-  --border-focus:   rgba(139, 92, 246, 0.6);
+  --border:         rgba(255, 255, 255, 0.08);
+  --border-focus:   rgba(87, 241, 219, 0.6);
 
-  --text-primary:   #f0f0ff;
-  --text-secondary: #9898b8;
-  --text-muted:     #5c5c7e;
+  --text-primary:   #dae2fd;
+  --text-secondary: #bacac5;
+  --text-muted:     #859490;
 
   /* Brand */
-  --accent:         #7c3aed;
-  --accent-light:   #a78bfa;
-  --accent-glow:    rgba(124, 58, 237, 0.4);
+  --accent:         #2dd4bf;
+  --accent-light:   #57f1db;
+  --accent-glow:    rgba(87, 241, 219, 0.25);
 
-  --green:          #10b981;
-  --green-light:    #34d399;
-  --green-glow:     rgba(16, 185, 129, 0.25);
+  --green:          #2dd4bf;
+  --green-light:    #57f1db;
+  --green-glow:     rgba(87, 241, 219, 0.2);
 
-  --red:            #ef4444;
-  --red-light:      #f87171;
-  --red-glow:       rgba(239, 68, 68, 0.25);
+  --red:            #ffb4ab;
+  --red-light:      #ffdad6;
+  --red-glow:       rgba(255, 180, 171, 0.25);
 
-  --amber:          #f59e0b;
-  --amber-light:    #fbbf24;
-  --amber-glow:     rgba(245, 158, 11, 0.25);
+  --amber:          #ffd1aa;
+  --amber-light:    #ffac5a;
+  --amber-glow:     rgba(255, 209, 170, 0.25);
 
-  --blue:           #3b82f6;
-  --blue-light:     #60a5fa;
-  --blue-glow:      rgba(59, 130, 246, 0.25);
+  --blue:           #c0c1ff;
+  --blue-light:     #e1e0ff;
+  --blue-glow:      rgba(192, 193, 255, 0.25);
 
   /* Gradients */
-  --grad-accent:  linear-gradient(135deg, #7c3aed 0%, #4f46e5 100%);
-  --grad-green:   linear-gradient(135deg, #059669 0%, #10b981 100%);
-  --grad-red:     linear-gradient(135deg, #dc2626 0%, #ef4444 100%);
-  --grad-amber:   linear-gradient(135deg, #d97706 0%, #f59e0b 100%);
-  --grad-blue:    linear-gradient(135deg, #2563eb 0%, #3b82f6 100%);
-  --grad-hero:    linear-gradient(135deg, #0a0a14 0%, #1a1030 50%, #0a1425 100%);
+  --grad-accent:  linear-gradient(135deg, #2dd4bf 0%, #3131c0 100%);
+  --grad-green:   linear-gradient(135deg, #00574d 0%, #2dd4bf 100%);
+  --grad-red:     linear-gradient(135deg, #93000a 0%, #ffb4ab 100%);
+  --grad-amber:   linear-gradient(135deg, #744000 0%, #ffd1aa 100%);
+  --grad-blue:    linear-gradient(135deg, #3131c0 0%, #c0c1ff 100%);
+  --grad-hero:    linear-gradient(135deg, #060e20 0%, #0b1326 50%, #131b2e 100%);
 
   /* Spacing */
   --space-xs:   4px;
@@ -61,7 +61,7 @@
 
   /* Typography */
   --font-sans:    'Inter', system-ui, sans-serif;
-  --font-display: 'Space Grotesk', 'Inter', sans-serif;
+  --font-display: 'Geist', 'Inter', sans-serif;
 
   /* Radius */
   --r-sm:   8px;
@@ -71,11 +71,11 @@
   --r-full: 9999px;
 
   /* Shadows */
-  --shadow-sm:  0 2px 8px rgba(0,0,0,0.3);
-  --shadow-md:  0 8px 24px rgba(0,0,0,0.4);
-  --shadow-lg:  0 16px 48px rgba(0,0,0,0.5);
-  --shadow-accent: 0 8px 32px rgba(124,58,237,0.3);
-  --shadow-green:  0 8px 32px rgba(16,185,129,0.2);
+  --shadow-sm:  0 2px 8px rgba(0,0,0,0.4);
+  --shadow-md:  0 8px 24px rgba(0,0,0,0.5);
+  --shadow-lg:  0 16px 48px rgba(0,0,0,0.6);
+  --shadow-accent: 0 8px 32px rgba(87, 241, 219, 0.2);
+  --shadow-green:  0 8px 32px rgba(87, 241, 219, 0.15);
 
   /* Transitions */
   --ease-out:   cubic-bezier(0.16, 1, 0.3, 1);
@@ -87,6 +87,7 @@
   /* Sidebar */
   --sidebar-w: 260px;
 }
+
 
 /* ── Reset & Base ───────────────────────────────────────── */
 *, *::before, *::after {
@@ -1325,3 +1326,27 @@ a {
   }
   .data-table tr { display: block; border-bottom: 1px solid var(--border); }
 }
+
+/* ── Pulse AI / Smart Wallet Premium Additions ───────────── */
+.ai-pulse-glow {
+  background: radial-gradient(circle, rgba(87, 241, 219, 0.08) 0%, rgba(49, 49, 192, 0.04) 50%, transparent 70%);
+  animation: pulse-glow-breathing 6s ease-in-out infinite;
+  border-radius: var(--r-full);
+  filter: blur(40px);
+}
+
+@keyframes pulse-glow-breathing {
+  0%, 100% { transform: scale(1); opacity: 0.4; }
+  50% { transform: scale(1.15); opacity: 0.75; }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+

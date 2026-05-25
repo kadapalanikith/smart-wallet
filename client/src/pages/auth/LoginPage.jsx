@@ -48,8 +48,10 @@ const LoginPage = () => {
       <div className="auth-card">
         {/* Logo */}
         <div className="auth-logo">
-          <div className="logo-icon">💹</div>
-          <div className="logo-text">Fin<span>Track</span> AI</div>
+          <div className="logo-icon" style={{ display: 'flex', alignItems: 'center' }}>
+            <span className="material-symbols-outlined text-primary text-3xl">bubble_chart</span>
+          </div>
+          <div className="logo-text">Smart <span>Wallet</span></div>
         </div>
 
         <h1 className="auth-title">Welcome back</h1>

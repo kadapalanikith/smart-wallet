@@ -67,28 +67,28 @@ export const CATEGORY_COLORS = [
 export const getCategoryColor = (index) => CATEGORY_COLORS[index % CATEGORY_COLORS.length];
 
 /**
- * Category emoji map
+ * Category Material Symbol icon map
  */
 export const CATEGORY_ICONS = {
-  food:          '🍔',
-  groceries:     '🛒',
-  transport:     '🚗',
-  travel:        '✈️',
-  entertainment: '🎬',
-  utilities:     '💡',
-  health:        '💊',
-  education:     '📚',
-  shopping:      '🛍️',
-  rent:          '🏠',
-  salary:        '💰',
-  freelance:     '💻',
-  investment:    '📈',
-  other:         '📦'
+  food:          'restaurant',
+  groceries:     'local_grocery_store',
+  transport:     'directions_car',
+  travel:        'flight',
+  entertainment: 'theaters',
+  utilities:     'bolt',
+  health:        'medical_services',
+  education:     'school',
+  shopping:      'shopping_bag',
+  rent:          'home',
+  salary:        'payments',
+  freelance:     'laptop_mac',
+  investment:    'show_chart',
+  other:         'category'
 };
 
 export const getCategoryIcon = (category = '') => {
   const key = category.toLowerCase().trim();
-  return CATEGORY_ICONS[key] || '📦';
+  return CATEGORY_ICONS[key] || 'category';
 };
 
 /**

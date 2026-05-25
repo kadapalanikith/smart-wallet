@@ -21,8 +21,9 @@ const AppLayout = () => {
             <span />
             <span />
           </button>
-          <div style={{ fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: '1.1rem' }}>
-            💹 FinTrack AI
+          <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: '1.1rem', color: 'var(--accent-light)' }}>
+            <span className="material-symbols-outlined text-primary text-2xl">bubble_chart</span>
+            Smart Wallet
           </div>
           <div style={{ width: 36 }} />
         </header>

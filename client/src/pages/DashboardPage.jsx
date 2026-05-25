@@ -4,10 +4,10 @@ import {
   AreaChart, Area, BarChart, Bar, PieChart, Pie, Cell,
   XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend
 } from 'recharts';
-import { fetchDashboard } from '../../store/slices/dashboardSlice.js';
-import { fetchBudget } from '../../store/slices/budgetSlice.js';
-import { LoadingOverlay, SkeletonCard } from '../../components/ui/Loaders.jsx';
-import { formatCurrency, getCategoryColor, getCategoryIcon, formatDate, pct } from '../../utils/helpers.js';
+import { fetchDashboard } from '../store/slices/dashboardSlice.js';
+import { fetchBudget } from '../store/slices/budgetSlice.js';
+import { LoadingOverlay, SkeletonCard } from '../components/ui/Loaders.jsx';
+import { formatCurrency, getCategoryColor, getCategoryIcon, formatDate, pct } from '../utils/helpers.js';
 
 /* ── Custom Recharts Tooltip ─────────────────────────── */
 const CustomTooltip = ({ active, payload, label }) => {
@@ -80,25 +80,25 @@ const DashboardPage = () => {
       {/* Stat Cards */}
       <div className="stats-grid">
         <StatCard
-          icon="💰"
+          icon={<span className="material-symbols-outlined text-2xl" style={{ color: 'var(--accent-light)' }}>payments</span>}
           label="Total Income"
           value={totalIncome}
           gradient="var(--grad-green)"
         />
         <StatCard
-          icon="💸"
+          icon={<span className="material-symbols-outlined text-2xl" style={{ color: 'var(--red-light)' }}>trending_down</span>}
           label="Total Expense"
           value={totalExpense}
           gradient="var(--grad-red)"
         />
         <StatCard
-          icon="🏦"
+          icon={<span className="material-symbols-outlined text-2xl" style={{ color: 'var(--blue)' }}>account_balance_wallet</span>}
           label="Net Savings"
           value={savings}
           gradient={savings >= 0 ? 'var(--grad-accent)' : 'var(--grad-red)'}
         />
         <StatCard
-          icon="🎯"
+          icon={<span className="material-symbols-outlined text-2xl" style={{ color: 'var(--amber-light)' }}>track_changes</span>}
           label="Budget Left"
           value={budgetRemaining}
           gradient="var(--grad-blue)"
@@ -168,7 +168,7 @@ const DashboardPage = () => {
             </ResponsiveContainer>
           ) : (
             <div className="table-empty">
-              <div className="empty-icon">📈</div>
+              <span className="material-symbols-outlined text-[40px] text-muted mb-sm">trending_up</span>
               <p>Add transactions to see your trend</p>
             </div>
           )}
@@ -207,8 +207,11 @@ const DashboardPage = () => {
                 {categoryBreakdown.slice(0, 5).map((item, i) => (
                   <div key={item.category} className="category-item">
                     <div className="cat-row">
-                      <span className="cat-name" style={{ '--cat-color': getCategoryColor(i) }}>
-                        {getCategoryIcon(item.category)} {item.category}
+                      <span className="cat-name" style={{ '--cat-color': getCategoryColor(i), display: 'flex', alignItems: 'center', gap: 6 }}>
+                        <span className="material-symbols-outlined" style={{ fontSize: '16px', color: getCategoryColor(i) }}>
+                          {getCategoryIcon(item.category)}
+                        </span>
+                        {item.category}
                       </span>
                       <span className="cat-amount">{formatCurrency(item.amount)}</span>
                     </div>
@@ -224,7 +227,7 @@ const DashboardPage = () => {
             </>
           ) : (
             <div className="table-empty">
-              <div className="empty-icon">🥧</div>
+              <span className="material-symbols-outlined text-[40px] text-muted mb-sm">pie_chart</span>
               <p>No expense data yet</p>
             </div>
           )}
@@ -256,9 +259,16 @@ const DashboardPage = () => {
                     <div className="transaction-info">
                       <div
                         className="transaction-icon"
-                        style={{ background: tx.type === 'income' ? 'var(--green-glow)' : 'var(--red-glow)' }}
+                        style={{ 
+                          background: tx.type === 'income' ? 'var(--green-glow)' : 'var(--red-glow)',
+                          display: 'flex',
+                          alignItems: 'center',
+                          justifyContent: 'center'
+                        }}
                       >
-                        {getCategoryIcon(tx.category)}
+                        <span className="material-symbols-outlined" style={{ fontSize: '18px', color: tx.type === 'income' ? 'var(--accent-light)' : 'var(--red-light)' }}>
+                          {getCategoryIcon(tx.category)}
+                        </span>
                       </div>
                       <div>
                         <div className="tx-title">{tx.title}</div>
@@ -281,7 +291,7 @@ const DashboardPage = () => {
           </table>
         ) : (
           <div className="table-empty">
-            <div className="empty-icon">💳</div>
+            <span className="material-symbols-outlined text-[40px] text-muted mb-sm">credit_card</span>
             <p>No transactions yet. Add your first one!</p>
           </div>
         )}

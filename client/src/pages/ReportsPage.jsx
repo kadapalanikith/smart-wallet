@@ -115,13 +115,13 @@ const ReportsPage = () => {
           {/* Summary Stats */}
           <div className="stats-grid" style={{ marginBottom: 20 }}>
             {[
-              { label: 'Income',          value: report.totalIncome,     icon: '💰', color: 'var(--grad-green)' },
-              { label: 'Expenses',        value: report.totalExpense,    icon: '💸', color: 'var(--grad-red)' },
-              { label: 'Savings',         value: report.savings,         icon: '🏦', color: 'var(--grad-accent)' },
-              { label: 'Budget Remaining',value: report.budgetRemaining, icon: '🎯', color: 'var(--grad-blue)' }
+              { label: 'Income',          value: report.totalIncome,     icon: <span className="material-symbols-outlined text-2xl" style={{ color: 'var(--accent-light)' }}>payments</span>, color: 'var(--grad-green)' },
+              { label: 'Expenses',        value: report.totalExpense,    icon: <span className="material-symbols-outlined text-2xl" style={{ color: 'var(--red-light)' }}>trending_down</span>, color: 'var(--grad-red)' },
+              { label: 'Savings',         value: report.savings,         icon: <span className="material-symbols-outlined text-2xl" style={{ color: 'var(--blue)' }}>account_balance_wallet</span>, color: 'var(--grad-accent)' },
+              { label: 'Budget Remaining',value: report.budgetRemaining, icon: <span className="material-symbols-outlined text-2xl" style={{ color: 'var(--amber-light)' }}>track_changes</span>, color: 'var(--grad-blue)' }
             ].map((stat) => (
               <div key={stat.label} className="card stat-card" style={{ '--card-gradient': stat.color }}>
-                <div className="stat-icon" style={{ background: stat.color }}>{stat.icon}</div>
+                <div className="stat-icon" style={{ background: stat.color, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>{stat.icon}</div>
                 <div className="stat-value">{formatCurrency(stat.value)}</div>
                 <div className="stat-label">{stat.label}</div>
               </div>
@@ -158,8 +158,11 @@ const ReportsPage = () => {
                 {report.categoryBreakdown.map((cat, i) => (
                   <div key={cat.category} className="category-item">
                     <div className="cat-row">
-                      <span className="cat-name" style={{ fontSize: '0.9rem' }}>
-                        {getCategoryIcon(cat.category)} {cat.category}
+                      <span className="cat-name" style={{ fontSize: '0.9rem', display: 'flex', alignItems: 'center', gap: 6 }}>
+                        <span className="material-symbols-outlined" style={{ fontSize: '16px', color: ['#2dd4bf','#c0c1ff','#ffd1aa','#3131c0','#ffb4ab'][i % 5] }}>
+                          {getCategoryIcon(cat.category)}
+                        </span>
+                        {cat.category}
                       </span>
                       <span className="cat-amount">{formatCurrency(cat.amount)}</span>
                     </div>

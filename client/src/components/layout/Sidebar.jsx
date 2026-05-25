@@ -5,15 +5,15 @@ import { logout } from '../../store/slices/authSlice.js';
 import { getInitials } from '../../utils/helpers.js';
 
 const NAV_ITEMS = [
-  { to: '/dashboard',    icon: '📊', label: 'Dashboard' },
-  { to: '/transactions', icon: '💳', label: 'Transactions' },
-  { to: '/budget',       icon: '🎯', label: 'Budget' },
-  { to: '/insights',     icon: '🤖', label: 'AI Insights' },
-  { to: '/reports',      icon: '📄', label: 'Reports' }
+  { to: '/dashboard',    icon: 'dashboard', label: 'Overview' },
+  { to: '/transactions', icon: 'list_alt', label: 'Transactions' },
+  { to: '/budget',       icon: 'account_balance_wallet', label: 'Budget' },
+  { to: '/insights',     icon: 'psychology', label: 'AI Insights' },
+  { to: '/reports',      icon: 'monitoring', label: 'Performance' }
 ];
 
 const SETTINGS_ITEMS = [
-  { to: '/profile', icon: '⚙️', label: 'Settings' }
+  { to: '/profile', icon: 'settings', label: 'Settings' }
 ];
 
 const Sidebar = ({ open, onClose }) => {
@@ -38,8 +38,10 @@ const Sidebar = ({ open, onClose }) => {
       <aside className={`sidebar${open ? ' open' : ''}`} aria-label="Main navigation">
         {/* Logo */}
         <div className="sidebar-logo">
-          <div className="logo-icon" aria-hidden="true">💹</div>
-          <div className="logo-text">Fin<span>Track</span> AI</div>
+          <div className="logo-icon" aria-hidden="true" style={{ display: 'flex', alignItems: 'center' }}>
+            <span className="material-symbols-outlined text-primary text-3xl">bubble_chart</span>
+          </div>
+          <div className="logo-text">Smart <span>Wallet</span></div>
         </div>
 
         {/* Navigation */}
@@ -52,7 +54,9 @@ const Sidebar = ({ open, onClose }) => {
               className={({ isActive }) => `nav-item${isActive ? ' active' : ''}`}
               onClick={onClose}
             >
-              <span className="nav-icon" aria-hidden="true">{item.icon}</span>
+              <span className="material-symbols-outlined nav-icon" aria-hidden="true" style={{ fontSize: '20px' }}>
+                {item.icon}
+              </span>
               {item.label}
             </NavLink>
           ))}
@@ -65,7 +69,9 @@ const Sidebar = ({ open, onClose }) => {
               className={({ isActive }) => `nav-item${isActive ? ' active' : ''}`}
               onClick={onClose}
             >
-              <span className="nav-icon" aria-hidden="true">{item.icon}</span>
+              <span className="material-symbols-outlined nav-icon" aria-hidden="true" style={{ fontSize: '20px' }}>
+                {item.icon}
+              </span>
               {item.label}
             </NavLink>
           ))}
@@ -75,10 +81,13 @@ const Sidebar = ({ open, onClose }) => {
             onClick={handleLogout}
             style={{ background: 'none', border: 'none', cursor: 'pointer', width: '100%', textAlign: 'left', color: 'var(--red-light)' }}
           >
-            <span className="nav-icon" aria-hidden="true">🚪</span>
+            <span className="material-symbols-outlined nav-icon" aria-hidden="true" style={{ fontSize: '20px' }}>
+              logout
+            </span>
             Sign Out
           </button>
         </nav>
+
 
         {/* User card */}
         <div className="sidebar-footer">

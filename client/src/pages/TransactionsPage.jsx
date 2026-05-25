@@ -5,14 +5,14 @@ import {
   createTransaction,
   updateTransaction,
   deleteTransaction
-} from '../../store/slices/transactionSlice.js';
-import Modal from '../../components/ui/Modal.jsx';
-import { LoadingOverlay, Spinner } from '../../components/ui/Loaders.jsx';
-import { useToastContext } from '../../components/ui/ToastContext.jsx';
+} from '../store/slices/transactionSlice.js';
+import Modal from '../components/ui/Modal.jsx';
+import { LoadingOverlay, Spinner } from '../components/ui/Loaders.jsx';
+import { useToastContext } from '../components/ui/ToastContext.jsx';
 import {
   formatCurrency, formatDate, toInputDate,
   getCategoryIcon, EXPENSE_CATEGORIES, INCOME_CATEGORIES, PAYMENT_LABELS
-} from '../../utils/helpers.js';
+} from '../utils/helpers.js';
 
 /* ── Transaction Form ────────────────────────────────── */
 const EMPTY_FORM = {
@@ -46,8 +46,8 @@ const TransactionForm = ({ initial = EMPTY_FORM, onSubmit, loading }) => {
         <div className="form-group">
           <label className="form-label">Type</label>
           <select className="form-select" value={form.type} onChange={setType} required>
-            <option value="expense">💸 Expense</option>
-            <option value="income">💰 Income</option>
+            <option value="expense">Expense</option>
+            <option value="income">Income</option>
           </select>
         </div>
         {/* Date */}
@@ -98,7 +98,7 @@ const TransactionForm = ({ initial = EMPTY_FORM, onSubmit, loading }) => {
           <select className="form-select" value={form.category} onChange={set('category')} required>
             <option value="">Select category</option>
             {categories.map((c) => (
-              <option key={c} value={c.toLowerCase()}>{getCategoryIcon(c)} {c}</option>
+              <option key={c} value={c.toLowerCase()}>{c}</option>
             ))}
           </select>
         </div>
@@ -241,7 +241,7 @@ const TransactionsPage = () => {
         <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', alignItems: 'center' }}>
           {/* Search */}
           <div className="search-wrapper" style={{ flex: '1 1 200px', minWidth: 180 }}>
-            <span className="search-icon">🔍</span>
+            <span className="material-symbols-outlined search-icon" style={{ fontSize: '18px', color: 'var(--text-muted)' }}>search</span>
             <input
               type="search"
               className="form-input"
@@ -259,8 +259,8 @@ const TransactionsPage = () => {
             onChange={setFilter('type')}
           >
             <option value="">All types</option>
-            <option value="income">💰 Income</option>
-            <option value="expense">💸 Expense</option>
+            <option value="income">Income</option>
+            <option value="expense">Expense</option>
           </select>
           {/* Sort */}
           <select
@@ -292,7 +292,7 @@ const TransactionsPage = () => {
           <LoadingOverlay text="Fetching transactions…" />
         ) : list.length === 0 ? (
           <div className="table-empty">
-            <div className="empty-icon">💳</div>
+            <span className="material-symbols-outlined text-[48px] text-muted mb-sm">credit_card</span>
             <p style={{ fontWeight: 600, color: 'var(--text-secondary)' }}>No transactions found</p>
             <p>Try adding one or adjust your filters</p>
             <button className="btn btn-primary btn-md mt-md" onClick={() => setShowAdd(true)}>
@@ -318,9 +318,16 @@ const TransactionsPage = () => {
                     <div className="transaction-info">
                       <div
                         className="transaction-icon"
-                        style={{ background: tx.type === 'income' ? 'var(--green-glow)' : 'var(--red-glow)' }}
+                        style={{ 
+                          background: tx.type === 'income' ? 'var(--green-glow)' : 'var(--red-glow)',
+                          display: 'flex',
+                          alignItems: 'center',
+                          justifyContent: 'center'
+                        }}
                       >
-                        {getCategoryIcon(tx.category)}
+                        <span className="material-symbols-outlined" style={{ fontSize: '18px', color: tx.type === 'income' ? 'var(--accent-light)' : 'var(--red-light)' }}>
+                          {getCategoryIcon(tx.category)}
+                        </span>
                       </div>
                       <div>
                         <div className="tx-title">{tx.title}</div>
@@ -349,13 +356,19 @@ const TransactionsPage = () => {
                         onClick={() => setEditTx(tx)}
                         title="Edit"
                         aria-label={`Edit ${tx.title}`}
-                      >✏️</button>
+                        style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}
+                      >
+                        <span className="material-symbols-outlined" style={{ fontSize: '16px' }}>edit</span>
+                      </button>
                       <button
                         className="btn btn-danger btn-sm btn-icon"
                         onClick={() => setDeleteTxId(tx._id)}
                         title="Delete"
                         aria-label={`Delete ${tx.title}`}
-                      >🗑️</button>
+                        style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}
+                      >
+                        <span className="material-symbols-outlined" style={{ fontSize: '16px' }}>delete</span>
+                      </button>
                     </div>
                   </td>
                 </tr>

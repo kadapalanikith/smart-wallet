@@ -1,10 +1,10 @@
 import React, { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { fetchBudget, saveBudget } from '../../store/slices/budgetSlice.js';
-import { useToastContext } from '../../components/ui/ToastContext.jsx';
-import { Spinner, LoadingOverlay } from '../../components/ui/Loaders.jsx';
-import { formatCurrency, EXPENSE_CATEGORIES, pct } from '../../utils/helpers.js';
-import { fetchDashboard } from '../../store/slices/dashboardSlice.js';
+import { fetchBudget, saveBudget } from '../store/slices/budgetSlice.js';
+import { useToastContext } from '../components/ui/ToastContext.jsx';
+import { Spinner, LoadingOverlay } from '../components/ui/Loaders.jsx';
+import { formatCurrency, EXPENSE_CATEGORIES, pct } from '../utils/helpers.js';
+import { fetchDashboard } from '../store/slices/dashboardSlice.js';
 
 const BudgetPage = () => {
   const dispatch = useDispatch();
@@ -128,7 +128,9 @@ const BudgetPage = () => {
               />
             </div>
             <div className="mt-md" style={{ padding: '12px 16px', background: 'rgba(124,58,237,0.08)', borderRadius: 'var(--r-md)', border: '1px solid rgba(124,58,237,0.15)' }}>
-              <div className="text-sm" style={{ color: 'var(--accent-light)', fontWeight: 500 }}>💡 Tip</div>
+              <div className="text-sm" style={{ color: 'var(--accent-light)', fontWeight: 500, display: 'flex', alignItems: 'center', gap: 6 }}>
+                <span className="material-symbols-outlined" style={{ fontSize: '18px' }}>lightbulb</span> Tip
+              </div>
               <div className="text-sm text-muted mt-sm">A good rule of thumb is the 50/30/20 rule: 50% needs, 30% wants, 20% savings.</div>
             </div>
           </div>
@@ -212,7 +214,12 @@ const BudgetPage = () => {
             disabled={saving}
             id="save-budget-btn"
           >
-            {saving ? <><Spinner /> Saving…</> : '💾 Save Budget'}
+            {saving ? <><Spinner /> Saving…</> : (
+              <span style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+                <span className="material-symbols-outlined" style={{ fontSize: '18px' }}>save</span>
+                Save Budget
+              </span>
+            )}
           </button>
         </div>
       </form>
